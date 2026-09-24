@@ -1,0 +1,30 @@
+# vision-v1-api
+# App name is set at `fly apps create` / `fly deploy`
+
+app = "vision-v1-api"
+primary_region = "ams"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  MELANATED_CORS_ORIGINS = "http://localhost:3000,http://127.0.0.1:3000,https://vision-v1-web.fly.dev"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[[http_service.checks]]
+  interval = "30s"
+  timeout = "10s"
+  grace_period = "90s"
+  method = "GET"
+  path = "/health"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2048mb"

@@ -1,0 +1,4 @@
+# Optional: train the Fitzpatrick I–II HAM10000 CNN.
+# python scripts/train_ham_ii_cnn.py
+torch>=2.4
+torchvision

@@ -1,0 +1,30 @@
+# Free Render blueprint. Both services sleep after about 15 minutes without
+# traffic and wake on the next request. Fly apps stay parked.
+services:
+  - type: web
+    name: vision-v1-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    healthCheckPath: /health
+    envVars:
+      - key: ORT_NUM_THREADS
+        value: "1"
+      - key: MELANATED_CORS_ORIGINS
+        fromService:
+          name: vision-v1-web
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+
+  - type: web
+    name: vision-v1-web
+    runtime: docker
+    plan: free
+    rootDir: frontend
+    healthCheckPath: /
+    envVars:
+      - key: API_URL
+        fromService:
+          name: vision-v1-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL

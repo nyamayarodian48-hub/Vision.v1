@@ -1,0 +1,10 @@
+.venv
+__pycache__
+*.pyc
+data/cnn_ii
+data/*.parquet
+data/vision_cnn.pt
+data/vapid.json
+data/push_subscriptions.json
+*.log
+.DS_Store

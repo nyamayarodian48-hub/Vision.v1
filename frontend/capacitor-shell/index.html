@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a333a" />
+    <title>Vision.AI setup</title>
+    <style>
+      :root {
+        color: #1a333a;
+        background: #faf6f2;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      body {
+        display: grid;
+        min-height: 100vh;
+        margin: 0;
+        place-items: center;
+      }
+      main {
+        width: min(32rem, calc(100% - 3rem));
+      }
+      h1 {
+        font-size: 2rem;
+      }
+      code {
+        display: block;
+        overflow-wrap: anywhere;
+        border-radius: 1rem;
+        background: #1a333a;
+        color: #faf6f2;
+        padding: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>Vision.AI</p>
+      <h1>Connect this Xcode build</h1>
+      <p>Start Vision.AI and its Cloudflare tunnel on the Mac, then run:</p>
+      <code>./scripts/configure-ios.sh https://your-link.trycloudflare.com</code>
+      <p>Rebuild from Xcode after the sync finishes.</p>
+    </main>
+  </body>
+</html>
