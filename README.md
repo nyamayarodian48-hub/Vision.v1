@@ -1,6 +1,6 @@
 # Vision.AI
 
-Screening and education app for lesion self-exams on melanated skin (Fitzpatrick IV–VI). **Not a diagnostic instrument.** If `backend/data/vision_cnn.onnx` exists, analysis uses an EfficientNet-B0 trained **only on Fitzpatrick I–II** HAM10000 / Africa EHR dermoscopy. Otherwise it matches mean CIE Lab color against the Africa EHR index. Neither path diagnoses cancer.
+Screening and education app for lesion self-exams on melanated skin (Fitzpatrick IV–VI). **Not a diagnostic instrument.** If `backend/data/vision_cnn.onnx` exists, analysis uses an EfficientNet-B0 trained on HAM10000 dermoscopy (Africa EHR, all phototypes, with darker photos oversampled) plus Fitzpatrick17k clinical photos of Fitzpatrick types 4–6 whose atlas label is a lesion in the seven-class set. Africa EHR phototype tags are provisional. Fitzpatrick17k labels are atlas labels. Otherwise it matches mean CIE Lab color against the Africa EHR index. Neither path diagnoses cancer.
 
 ## Layout
 
@@ -125,15 +125,15 @@ PYTHONPATH=. .venv/bin/python scripts/notify_update.py \
 
 ## API
 
-`POST /v1/analyze` — `multipart/form-data` with `image` (JPEG/PNG/WebP, ≤8 MB), optional `site` (`palm|sole|nail|mucosa|other`) and `notes`. Returns a risk tier, screening report, and `analysis_mode` (`ham10000_cnn_ii`, `africa_ehr_knn`, or `stub`).
+`POST /v1/analyze` — `multipart/form-data` with `image` (JPEG/PNG/WebP, ≤8 MB), optional `site` (`palm|sole|nail|mucosa|other`) and `notes`. Returns a risk tier, screening report, and `analysis_mode` (`ham10000_cnn_mixed`, `africa_ehr_knn`, or `stub`).
 
-Optional I–II CNN (downloads ~3GB image shards once, trains EfficientNet-B0):
+Mixed CNN (Africa EHR dermoscopy plus Fitzpatrick17k-C darker-skin lesion photos). Image caches stay local; the repo only stores the ONNX file and its metadata. The previous I–II weights are kept as `vision_cnn_ii.onnx.bak`.
 
 ```bash
 cd backend
 source .venv/bin/activate
 pip install -r requirements-cnn-train.txt
-PYTHONPATH=. python scripts/train_ham_ii_cnn.py
+PYTHONPATH=. python scripts/train_darker_skin_cnn.py
 ```
 
 Training uses a **lesion-level** split and prints per-class recall plus melanoma / cancer AUROC (not only overall accuracy). Photo quality flags (blur, darkness, tiny lesion, odd framing) override the class name with “unreliable — get this checked.”

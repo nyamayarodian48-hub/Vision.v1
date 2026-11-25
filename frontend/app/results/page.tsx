@@ -122,8 +122,8 @@ export default function ResultsPage() {
           <p className="mt-3 text-muted">
             Top label share: {sharePct}% ({report?.primary_label}). That is not medical
             confidence.
-            {result.analysis_mode === "ham10000_cnn_ii"
-              ? " Classifier trained on HAM10000 dermoscopy."
+            {result.analysis_mode === "ham10000_cnn_mixed"
+              ? " Classifier trained on HAM10000 dermoscopy plus Fitzpatrick17k photos of darker skin. Africa EHR phototype tags are provisional; Fitzpatrick17k labels are atlas labels. This is not a diagnosis."
               : " Color-neighbor lookup on Africa EHR / HAM10000."}
           </p>
         )}
@@ -132,9 +132,9 @@ export default function ResultsPage() {
             <span className={`rounded-full px-3 py-1 text-sm font-semibold ${tierClass(result.risk_tier)}`}>
               {result.label}
             </span>
-            {result.analysis_mode === "ham10000_cnn_ii" && (
+            {result.analysis_mode === "ham10000_cnn_mixed" && (
               <span className="text-xs font-semibold uppercase tracking-wider text-muted">
-                I–II CNN
+                Mixed CNN
               </span>
             )}
           </div>

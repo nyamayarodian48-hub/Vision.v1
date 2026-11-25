@@ -1,6 +1,6 @@
 export type RiskTier = "low" | "monitor" | "clinical_evaluation";
 export type AnatomicalSite = "palm" | "sole" | "nail" | "mucosa" | "other";
-export type AnalysisMode = "stub" | "africa_ehr_knn" | "ham10000_cnn_ii";
+export type AnalysisMode = "stub" | "africa_ehr_knn" | "ham10000_cnn_mixed";
 
 export type NeighborMatch = {
   diagnosis: string;

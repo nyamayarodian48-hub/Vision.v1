@@ -29,9 +29,10 @@ export default function OnboardingPage() {
           <strong>Hidden sites.</strong> Acral and subungual lesions are easy to miss.
         </li>
         <li className="rounded-2xl bg-paper p-4 ring-1 ring-sand">
-          <strong>Not a diagnosis.</strong> Vision.AI uses a dermoscopy classifier trained on
-          Fitzpatrick I–II HAM10000 images. Phone photos are often unreliable. Only a licensed
-          clinician can diagnose.
+          <strong>Not a diagnosis.</strong> Vision.AI uses a classifier trained on HAM10000
+          dermoscopy plus Fitzpatrick17k clinical photos of darker skin. Africa EHR phototype
+          tags are provisional, and Fitzpatrick17k labels are atlas labels. Phone photos are
+          often unreliable. Only a licensed clinician can diagnose.
         </li>
       </ul>
       <button

@@ -38,15 +38,16 @@ export default function LearnPage() {
         <p className="mt-2 text-ink/80">
           Training images and clinical heuristics were built mostly on lighter skin. Borders
           and color variegation are harder to see against deep pigment. Vision.AI’s live
-          scanner is an EfficientNet trained on Fitzpatrick I–II HAM10000 / Africa EHR{" "}
+          scanner is an EfficientNet trained on HAM10000 / Africa EHR{" "}
           <a
             className="underline"
             href="https://huggingface.co/datasets/electricsheepafrica/Africa-skin-cancer-images-EHR"
           >
             dermoscopy
-          </a>
-          , not a melanin-adapted diagnostic model. Phone photos are out of distribution.
-          This is screening, not a diagnosis.
+          </a>{" "}
+          plus Fitzpatrick17k clinical photos of darker skin. Africa EHR phototype tags are
+          provisional, and Fitzpatrick17k labels are atlas labels. Phone photos are out of
+          distribution. This is screening, not a diagnosis.
         </p>
       </section>
     </article>

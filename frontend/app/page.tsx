@@ -31,8 +31,9 @@ export default function HomePage() {
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-muted">
           Capture a close-up, get an educational impression from a classifier trained on
-          Fitzpatrick I–II dermoscopy (HAM10000 / Africa EHR). Phone photos are often out of
-          distribution. This is triage for a clinician visit — never a verdict.
+          HAM10000 dermoscopy plus Fitzpatrick17k clinical photos of darker skin. Africa EHR
+          phototype tags are provisional, and Fitzpatrick17k labels are atlas labels. Phone
+          photos are often out of distribution. This is triage for a clinician visit — never a verdict.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -64,8 +65,8 @@ export default function HomePage() {
                 <span>
                   <strong className="block">What the model saw</strong>
                   <span className="text-cream/60">
-                    EfficientNet on HAM10000 I–II dermoscopy. It is not trained to specialize in
-                    darker skin phototypes.
+                    EfficientNet on HAM10000 dermoscopy plus Fitzpatrick17k photos of darker skin.
+                    Darker photos are oversampled. This is still not a diagnosis.
                   </span>
                 </span>
               </li>

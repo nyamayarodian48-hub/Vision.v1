@@ -11,6 +11,8 @@ frontend/out/
 *.log
 backend/data/*.parquet
 backend/data/cnn_ii/
+backend/data/cnn_all/
+backend/data/fitzpatrick17k/
 backend/data/vision_cnn.pt
 backend/data/vapid.json
 backend/data/push_subscriptions.json

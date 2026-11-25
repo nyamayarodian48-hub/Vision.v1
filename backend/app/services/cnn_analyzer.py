@@ -1,4 +1,4 @@
-"""ONNX EfficientNet trained on Fitzpatrick I–II HAM10000 / Africa EHR images."""
+"""ONNX EfficientNet trained on HAM10000 dermoscopy plus darker-skin Fitzpatrick17k photos."""
 
 from __future__ import annotations
 
@@ -38,9 +38,11 @@ CNN_DIR = Path(__file__).resolve().parents[2] / "data"
 ONNX_PATH = CNN_DIR / "vision_cnn.onnx"
 META_PATH = CNN_DIR / "vision_cnn_meta.json"
 CNN_LIMITATIONS = (
-    "This classifier was trained on HAM10000 / Africa EHR dermoscopic images "
-    "(EfficientNet-B0). Phone photos, blur, and odd framing are out of distribution. "
-    "It is not a diagnosis and cannot confirm or rule out cancer."
+    "This classifier was trained on HAM10000 dermoscopy (Africa EHR, all phototypes) plus "
+    "Fitzpatrick17k clinical photos of darker skin (EfficientNet-B0). Africa EHR phototype "
+    "tags are provisional. Fitzpatrick17k labels are atlas labels, not a new biopsy. Phone "
+    "photos, blur, and odd framing are out of distribution. It is not a diagnosis and cannot "
+    "confirm or rule out cancer."
 )
 CANCER_FLOOR = 0.12
 MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32).reshape(1, 1, 3)
@@ -89,7 +91,7 @@ def cnn_votes_to_tier(probs: dict[str, float]) -> RiskTier:
 
 
 class HamIiCnnAnalyzer:
-    """EfficientNet-B0 ONNX, Fitzpatrick I–II HAM10000 labels. Screening only."""
+    """EfficientNet-B0 ONNX on HAM10000 plus darker-skin Fitzpatrick17k. Screening only."""
 
     def analyze(self, image_bytes: bytes, site: AnatomicalSite) -> AnalyzeResponse:
         image = _open_rgb(image_bytes)
@@ -109,11 +111,11 @@ class HamIiCnnAnalyzer:
         )
         report.headline = (
             f"CNN screening impression: {DIAGNOSIS_LABELS.get(top, top).lower()} "
-            f"({votes[top]:.0%}) — trained on Fitzpatrick I–II dermoscopy, not a diagnosis"
+            f"({votes[top]:.0%}) — trained on HAM10000 dermoscopy plus Fitzpatrick17k photos of darker skin, not a diagnosis"
         )
         report.plain_verdict = report.plain_verdict.replace(
             "from color matching",
-            "from this Fitzpatrick I–II dermoscopy CNN",
+            "from this mixed dermoscopy and darker-skin clinical CNN",
         )
         vote_labels = {
             DIAGNOSIS_LABELS.get(code, code): round(p, 4)
@@ -143,12 +145,13 @@ class HamIiCnnAnalyzer:
                 else:
                     tier = RiskTier.monitor
         return AnalyzeResponse(
-            analysis_mode="ham10000_cnn_ii",
+            analysis_mode="ham10000_cnn_mixed",
             risk_tier=tier,
             label=TIER_LABELS[tier],
             rationale=(
-                "EfficientNet-B0 fine-tuned on HAM10000 / Africa EHR dermoscopy. "
-                "Phone photos and poor framing are out of distribution. This is not a diagnosis."
+                "EfficientNet-B0 fine-tuned on HAM10000 dermoscopy plus Fitzpatrick17k "
+                "clinical photos of darker skin. Africa EHR phototype tags are provisional. "
+                "Fitzpatrick17k labels are atlas labels. This is not a diagnosis."
             ),
             educational_context=EDUCATION[tier],
             recommended_actions=ACTIONS[tier],

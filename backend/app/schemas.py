@@ -30,7 +30,7 @@ DISCLAIMER = (
     "qualified clinician for any concerning lesion, especially changing, bleeding, or painful spots."
 )
 
-AnalysisMode = Literal["stub", "africa_ehr_knn", "ham10000_cnn_ii"]
+AnalysisMode = Literal["stub", "africa_ehr_knn", "ham10000_cnn_mixed"]
 
 
 class NeighborMatch(BaseModel):

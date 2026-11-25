@@ -49,14 +49,14 @@ def health() -> HealthResponse:
     inst = _get()
     name = inst.__class__.__name__
     if name == "HamIiCnnAnalyzer":
-        mode = "ham10000_cnn_ii"
+        mode = "ham10000_cnn_mixed"
     elif name == "AfricaEhrKnnAnalyzer":
         mode = "africa_ehr_knn"
     else:
         mode = "stub"
     dataset = None
     size = None
-    if mode in {"africa_ehr_knn", "ham10000_cnn_ii"}:
+    if mode in {"africa_ehr_knn", "ham10000_cnn_mixed"}:
         from app.services.africa_dataset import DATASET_ID, load_index
 
         dataset = DATASET_ID
