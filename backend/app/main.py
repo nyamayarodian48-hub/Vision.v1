@@ -5,7 +5,6 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.routers.analyze import router as analyze_router
-from app.routers.push import router as push_router
 
 
 @asynccontextmanager
@@ -17,9 +16,13 @@ async def lifespan(_app: FastAPI):
         warmup_index()
         if cnn_available():
             _session_load()
-        from app.services.push import vapid_keys
+            from app.services.photo_check import warmup
 
-        vapid_keys()
+            warmup()
+        if not settings.offline:
+            from app.services.push import vapid_keys
+
+            vapid_keys()
     except Exception:
         pass
     yield
@@ -41,4 +44,8 @@ app.add_middleware(
 )
 
 app.include_router(analyze_router)
-app.include_router(push_router)
+
+if not settings.offline:
+    from app.routers.push import router as push_router
+
+    app.include_router(push_router)

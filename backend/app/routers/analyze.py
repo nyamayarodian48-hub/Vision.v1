@@ -77,6 +77,16 @@ def health() -> HealthResponse:
     )
 
 
+@router.get("/v1/model")
+def model_info() -> dict:
+    from app.services.cnn_analyzer import META_PATH
+    import json
+
+    if not META_PATH.exists():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="No CNN model on this machine.")
+    return json.loads(META_PATH.read_text())
+
+
 @router.post("/v1/analyze", response_model=AnalyzeResponse)
 async def analyze(
     request: Request,

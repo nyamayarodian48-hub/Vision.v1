@@ -11,6 +11,8 @@ QUALITY_LABELS = {
     "blurry": "Blurry — hold still or tap to focus",
     "tiny_lesion": "Lesion looks tiny in the frame — fill more of the photo",
     "odd_framing": "Framing does not look like a close lesion photo",
+    "face_detected": "This looks like a face, not a close-up of one skin spot. Move the camera close so the spot fills the frame",
+    "not_skin_closeup": "This does not look like the skin close-ups the model was trained on",
     "not_dermoscopy": "This does not look like a close dermoscopic photo — do not treat a class name as the answer",
 }
 

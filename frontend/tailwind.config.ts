@@ -8,18 +8,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        cream: "#FAF6F2",
-        ink: "#1A333A",
-        mint: "#5ED4C4",
-        paper: "#FFFFFF",
-        sand: "#E4EDEC",
-        muted: "#5A6F74",
+        canvas: "var(--canvas)",
+        fg: "var(--fg)",
+        subtle: "var(--subtle)",
+        bar: "var(--bar)",
+        line: "var(--line)",
+        btn: "var(--btn)",
+        again: "var(--again)",
+        hard: "var(--hard)",
+        good: "var(--good)",
+        unsure: "var(--unsure)",
       },
       fontFamily: {
-        sans: ["var(--font-outfit)", "system-ui", "sans-serif"],
-      },
-      borderRadius: {
-        pill: "14px",
+        sans: ["-apple-system", "BlinkMacSystemFont", "system-ui", "Helvetica Neue", "sans-serif"],
       },
     },
   },

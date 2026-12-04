@@ -1,33 +1,22 @@
-import { Outfit } from "next/font/google";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { AppHeader } from "@/components/AppHeader";
-import { PwaNotifications } from "@/components/PwaNotifications";
-
-const sans = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
-  weight: ["300", "400", "500", "600", "700"],
-});
 
 export const metadata: Metadata = {
   title: "Vision.AI",
-  description:
-    "Lesion screening and education for melanated skin. Not a diagnostic tool.",
+  description: "Skin lesion screening trained on darker skin. Not a diagnosis.",
   applicationName: "Vision.AI",
-  appleWebApp: {
-    capable: true,
-    title: "Vision.AI",
-    statusBarStyle: "default",
-  },
   icons: {
     icon: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
+  appleWebApp: { capable: true, title: "Vision.AI", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAF6F2",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ececec" },
+    { media: "(prefers-color-scheme: dark)", color: "#363636" },
+  ],
 };
 
 export default function RootLayout({
@@ -37,12 +26,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${sans.variable} font-sans`}>
-        <AppHeader />
-        <main className="mx-auto min-h-[calc(100vh-6rem)] max-w-5xl px-4 py-10">
-          {children}
-          <PwaNotifications />
-        </main>
+      <body className="font-sans">
+        <header className="sticky top-0 z-10 border-b border-line bg-bar py-2 text-center text-[15px]">
+          Vision.AI
+        </header>
+        <main className="flex min-h-[calc(100vh-2.5rem)] flex-col pb-24">{children}</main>
       </body>
     </html>
   );

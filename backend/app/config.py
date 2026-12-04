@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     )
     africa_dataset_enabled: bool = True
     africa_knn_k: int = 15
+    offline: bool = True
     push_token: str = ""
     analyze_rate_limit: int = 20
     analyze_rate_window_s: int = 60

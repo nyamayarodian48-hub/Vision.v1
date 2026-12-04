@@ -2,13 +2,39 @@
 
 Screening and education app for lesion self-exams on melanated skin (Fitzpatrick IV–VI). **Not a diagnostic instrument.** If `backend/data/vision_cnn.onnx` exists, analysis uses an EfficientNet-B0 trained on HAM10000 dermoscopy (Africa EHR, all phototypes, with darker photos oversampled) plus Fitzpatrick17k clinical photos of Fitzpatrick types 4–6 whose atlas label is a lesion in the seven-class set. Africa EHR phototype tags are provisional. Fitzpatrick17k labels are atlas labels. Otherwise it matches mean CIE Lab color against the Africa EHR index. Neither path diagnoses cancer.
 
+## Science fair (offline)
+
+Everything runs on this Mac. No internet is needed after the first setup.
+
+```bash
+./scripts/start-offline.sh
+```
+
+It starts the scanner and the site, then opens http://localhost:3000. Use the webcam or choose a photo, press Analyze. Press Ctrl+C to stop. To test, turn off Wi-Fi first.
+
+### Open it like an app
+
+Build the app once:
+
+```bash
+./scripts/make-mac-app.sh
+```
+
+Then open **Vision.AI** from Applications or Spotlight, and drag it to the Dock to keep it there. Double-click starts everything and opens the page. Clicking the Dock icon again reopens the page. Quit (Cmd+Q or right-click the Dock icon) stops the scanner and site. The log is at `~/Library/Logs/Vision.AI.log`. If you move the project folder, run the build script again.
+
+### Use it on an iPhone or iPad (still offline)
+
+The Mac stays the scanner. Put the phone and the Mac on the same network. With no venue Wi-Fi, turn on the iPhone's Personal Hotspot and join it from the Mac. Local traffic doesn't use cellular data. Then open the address shown at the bottom of the Mac page (for example `http://192.168.2.30:3000`) in Safari on the phone. **Take photo** opens the phone's camera. **Choose photo** picks from the library. To get an icon, tap Share, then Add to Home Screen. The address changes when the network changes, so check the Mac page again at the venue.
+
+Only the site on port 3000 is reachable from the network. The scanner on port 8000 stays private to the Mac. Safari allows a live camera preview only on https or localhost, so phones take a still photo instead.
+
 ## Layout
 
-- `backend/` — FastAPI (`GET /health`, `POST /v1/analyze`)
-- `frontend/` — Next.js 15 (onboarding, home, hidden-site guide, education, camera capture, results, local history)
+- `backend/` — FastAPI (`GET /health`, `GET /v1/model`, `POST /v1/analyze`). `MELANATED_OFFLINE` (default on) turns off push notifications.
+- `frontend/` — Next.js 15, one screen: photo, Analyze, result, and a "How it works" panel
 - `backend/data/africa_ehr_index.json` — compact tabular index (no images)
 
-Images are analyzed in memory and not stored on the server. Scan history lives in the browser (`localStorage`).
+Images are analyzed in memory and not stored. Nothing is saved between scans.
 
 Build or refresh the Africa EHR index (downloads metadata only via the Hub rows API):
 
@@ -134,6 +160,9 @@ cd backend
 source .venv/bin/activate
 pip install -r requirements-cnn-train.txt
 PYTHONPATH=. python scripts/train_darker_skin_cnn.py
+PYTHONPATH=. python scripts/build_photo_check.py
 ```
+
+`build_photo_check.py` builds the check that runs before a guess is shown. It flags photos that aren't skin close-ups: faces (OpenCV YuNet, `backend/data/face_detection_yunet.onnx`) and anything far from the training photos in ImageNet EfficientNet-B0 feature space. On held-out photos it flags 0.1% of dermoscopy and about 5% of darker-skin clinical lesion photos.
 
 Training uses a **lesion-level** split and prints per-class recall plus melanoma / cancer AUROC (not only overall accuracy). Photo quality flags (blur, darkness, tiny lesion, odd framing) override the class name with “unreliable — get this checked.”

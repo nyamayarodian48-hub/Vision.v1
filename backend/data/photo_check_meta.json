@@ -1,0 +1,8 @@
+{
+  "backbone": "efficientnet_b0_imagenet",
+  "k": 10,
+  "threshold": 0.5613,
+  "bank_size": 2650,
+  "held_dermoscopy_flagged": 0.001,
+  "held_darker_skin_flagged": 0.0492
+}

@@ -26,6 +26,7 @@ from app.services.africa_dataset import (
 )
 from app.services.analyzer import ACTIONS, EDUCATION, _image_stats, _open_rgb
 from app.services.image_quality import QUALITY_LABELS, assess_quality
+from app.services.photo_check import face_in_frame, unlike_training
 
 OOD_HEADLINE = "Uncertain from this photo — get this checked"
 OOD_VERDICT = (
@@ -134,7 +135,16 @@ class HamIiCnnAnalyzer:
             domain_hits = int(quality.get("domain_hits") or 0)
             if votes[top] < WEAK_TOP:
                 domain_hits += 1
-            if domain_hits >= 2:
+            off_topic = "face_detected" if face_in_frame(image) else None
+            if off_topic is None and unlike_training(image):
+                off_topic = "not_skin_closeup"
+            if off_topic:
+                quality["flags"] = list(quality["flags"]) + [off_topic, "not_dermoscopy"]
+                quality["messages"] = list(quality["messages"]) + [QUALITY_LABELS[off_topic]]
+                report.plain_verdict = OOD_VERDICT
+                report.headline = OOD_HEADLINE
+                tier = RiskTier.monitor
+            elif domain_hits >= 2:
                 quality["flags"] = list(quality["flags"]) + ["not_dermoscopy"]
                 quality["messages"] = list(quality["messages"]) + [QUALITY_LABELS["not_dermoscopy"]]
                 report.plain_verdict = OOD_VERDICT

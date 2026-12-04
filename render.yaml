@@ -10,6 +10,8 @@ services:
     envVars:
       - key: ORT_NUM_THREADS
         value: "1"
+      - key: MELANATED_OFFLINE
+        value: "false"
       - key: MELANATED_CORS_ORIGINS
         fromService:
           name: vision-v1-web

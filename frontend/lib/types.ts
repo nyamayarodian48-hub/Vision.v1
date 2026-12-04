@@ -55,12 +55,3 @@ export type AnalyzeResponse = {
   quality_flags?: string[];
   quality_messages?: string[];
 };
-
-export type ScanRecord = {
-  id: string;
-  createdAt: string;
-  thumbnail: string;
-  site: AnatomicalSite;
-  notes: string;
-  result: AnalyzeResponse;
-};

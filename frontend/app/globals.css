@@ -3,7 +3,34 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
+  --canvas: #f5f5f5;
+  --fg: #000000;
+  --subtle: #6b6b6b;
+  --bar: #ececec;
+  --line: #d0d0d0;
+  --btn: #ffffff;
+  --btn-hover: #f0f0f0;
+  --again: #d9363e;
+  --hard: #d97706;
+  --good: #2f8f3a;
+  --unsure: #b7791f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #2c2c2c;
+    --fg: #e6e6e6;
+    --subtle: #a0a0a0;
+    --bar: #363636;
+    --line: #4a4a4a;
+    --btn: #454545;
+    --btn-hover: #525252;
+    --again: #ff6b6b;
+    --hard: #f0a54a;
+    --good: #6ccf6f;
+    --unsure: #e6b450;
+  }
 }
 
 html,
@@ -12,27 +39,17 @@ body {
 }
 
 body {
-  @apply bg-cream text-ink antialiased;
+  @apply bg-canvas text-fg antialiased;
 }
 
-.print-summary {
-  display: none;
-}
-
-@media print {
-  body * {
-    visibility: hidden;
+@layer components {
+  .anki-btn {
+    @apply rounded-[4px] border border-line bg-btn px-3 py-2 sm:px-5 text-[15px] text-fg transition-colors;
   }
-  .print-summary,
-  .print-summary * {
-    visibility: visible;
+  .anki-btn:hover:not(:disabled) {
+    background: var(--btn-hover);
   }
-  .print-summary {
-    display: block;
-    position: absolute;
-    inset: 0;
-    background: white;
-    color: black;
-    padding: 1.5rem;
+  .anki-btn:disabled {
+    @apply cursor-default opacity-40;
   }
 }
